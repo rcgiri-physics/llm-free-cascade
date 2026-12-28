@@ -7,10 +7,10 @@
     "fallbackModels": ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"],
     "tier": 1,
     "signupUrl": "https://console.groq.com",
-    "freeTierNotes": "per model: 30 RPM, 1K requests/day, 8K tokens/min, 200K tokens/day; limits are per organization, and each model has its own bucket",
-    "limits": { "rpm": 30, "rpd": 1000, "tpm": 8000, "tpd": 200000, "perModel": true, "scope": "organization" },
+    "freeTierNotes": "per model: 10 RPM, 100 requests/day, 8K tokens/min, 200K tokens/day; limits are per organization, and each model has its own bucket",
+    "limits": { "rpm": 10, "rpd": 100, "tpm": 8000, "tpd": 200000, "perModel": true, "scope": "organization" },
     "limitsSource": "official",
-    "verifiedAt": "2026-10-07"
+    "verifiedAt": "2026-12-28"
   },
   "gemini": {
     "envVar": "GEMINI_API_KEY",
@@ -48,7 +48,7 @@
     "envVar": "NVIDIA_API_KEY",
     "apiStyle": "openai-compat",
     "baseUrl": "https://integrate.api.nvidia.com/v1",
-    "defaultModel": "meta/llama-3.1-8b-instruct",
+    "defaultModel": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "fallbackModels": [],
     "tier": 2,
     "signupUrl": "https://build.nvidia.com",
@@ -122,15 +122,15 @@
     "apiStyle": "openai-compat",
     "baseUrl": null,
     "baseUrlNote": "per-account: https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
-    "defaultModel": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "defaultModel": "@cf/zai-org/glm-4.7-flash",
     "fallbackModels": [],
     "tier": 3,
     "signupUrl": "https://dash.cloudflare.com",
-    "freeTierNotes": "Workers AI: 10,000 neurons/day (a few hundred small calls); small 2-8K context windows; needs CLOUDFLARE_ACCOUNT_ID",
+    "freeTierNotes": "Workers AI: 10,000 neurons/day (a few hundred small calls); needs CLOUDFLARE_ACCOUNT_ID",
     "limits": { "scope": "account" },
     "limitsSource": "tracker",
     "dayReset": "midnight:UTC",
-    "verifiedAt": "2026-10-07"
+    "verifiedAt": "2026-12-28"
   },
   "cohere": {
     "envVar": "COHERE_API_KEY",
@@ -160,17 +160,6 @@
     "limitsSource": "official",
     "verifiedAt": "2026-10-07"
   },
-  "opencode": {
-    "envVar": "OPENCODE_API_KEY",
-    "apiStyle": "openai-compat",
-    "baseUrl": "https://opencode.ai/zen/v1",
-    "defaultModel": "grok-code",
-    "fallbackModels": [],
-    "tier": 4,
-    "signupUrl": "https://opencode.ai/zen",
-    "freeTierNotes": "free tier available (a handful of free models, no card)",
-    "limitsSource": "unverified"
-  },
   "ovh": {
     "envVar": "OVH_AI_ENDPOINTS_API_KEY",
     "apiStyle": "openai-compat",
@@ -188,7 +177,7 @@
     "envVar": "DEEPSEEK_API_KEY",
     "apiStyle": "openai-compat",
     "baseUrl": "https://api.deepseek.com/v1",
-    "defaultModel": "deepseek-chat",
+    "defaultModel": "deepseek-flash",
     "fallbackModels": [],
     "tier": 5,
     "signupUrl": "https://platform.deepseek.com",

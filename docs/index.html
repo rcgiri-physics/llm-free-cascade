@@ -108,7 +108,7 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
 <p>Or set <code>LLM_CUSTOM_PROVIDERS</code> to the same object as JSON, which also works with <code>serve</code>. <a href="https://github.com/rcgiri-physics/llm-free-cascade/blob/master/docs/GUIDE.md#local-models-ollama">Details</a>.</p>
 
 <h2>Providers</h2>
-<p>Generated from <code>src/providers.json</code> (version 0.11.0). Free tiers change without notice; read each provider's own console and terms before relying on a number here. Entries marked <em>tracker</em> or <em>unverified</em> come from third-party lists, not the provider's docs.</p>
+<p>Generated from <code>src/providers.json</code> (version 0.11.2). Free tiers change without notice; read each provider's own console and terms before relying on a number here. Entries marked <em>tracker</em> or <em>unverified</em> come from third-party lists, not the provider's docs.</p>
 <div class="tools">
   <input type="search" id="q" placeholder="Filter providers, models, notes" aria-label="Filter providers">
 </div>
@@ -121,8 +121,8 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
   <td data-label="Tier"><span class="tier t1">1</span></td>
   <td data-label="Provider"><strong>groq</strong><br><code>GROQ_API_KEY</code></td>
   <td data-label="Models"><code>openai/gpt-oss-120b</code><br><code>qwen/qwen3.8-27b</code><br><code>openai/gpt-oss-20b</code></td>
-  <td data-label="Free tier">30 RPM, 1,000 req/day, 200,000 tokens/day · per model, per organization<div class="notes">per model: 30 RPM, 1K requests/day, 8K tokens/min, 200K tokens/day; limits are per organization, and each model has its own bucket</div><div class="flags"></div></td>
-  <td data-label="Sign up"><a href="https://console.groq.com" rel="noopener">console.groq.com</a><div class="notes">checked 2026-10-07</div></td>
+  <td data-label="Free tier">10 RPM, 100 req/day, 200,000 tokens/day · per model, per organization<div class="notes">per model: 10 RPM, 100 requests/day, 8K tokens/min, 200K tokens/day; limits are per organization, and each model has its own bucket</div><div class="flags"></div></td>
+  <td data-label="Sign up"><a href="https://console.groq.com" rel="noopener">console.groq.com</a><div class="notes">checked 2026-12-28</div></td>
 </tr>
 <tr data-tier="1">
   <td data-label="Tier"><span class="tier t1">1</span></td>
@@ -141,7 +141,7 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
 <tr data-tier="2">
   <td data-label="Tier"><span class="tier t2">2</span></td>
   <td data-label="Provider"><strong>nvidia</strong><br><code>NVIDIA_API_KEY</code></td>
-  <td data-label="Models"><code>meta/llama-3.1-8b-instruct</code></td>
+  <td data-label="Models"><code>nvidia/nemotron-3.5-lightning-30b-a3b</code></td>
   <td data-label="Free tier">40 RPM · per account<div class="notes">NVIDIA NIM trial: ~40 requests/min, no published daily cap; for prototyping, not production</div><div class="flags"><span class="tag warn">phone</span><span class="tag note">limits: tracker</span></div></td>
   <td data-label="Sign up"><a href="https://build.nvidia.com" rel="noopener">build.nvidia.com</a><div class="notes">checked 2026-10-07</div></td>
 </tr>
@@ -176,9 +176,9 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
 <tr data-tier="3">
   <td data-label="Tier"><span class="tier t3">3</span></td>
   <td data-label="Provider"><strong>cloudflare</strong><br><code>CLOUDFLARE_API_TOKEN</code></td>
-  <td data-label="Models"><code>@cf/meta/llama-3.1-8b-instruct-fast</code></td>
-  <td data-label="Free tier">per account<div class="notes">Workers AI: 10,000 neurons/day (a few hundred small calls); small 2-8K context windows; needs CLOUDFLARE_ACCOUNT_ID</div><div class="flags"><span class="tag note">limits: tracker</span></div></td>
-  <td data-label="Sign up"><a href="https://dash.cloudflare.com" rel="noopener">dash.cloudflare.com</a><div class="notes">checked 2026-10-07</div></td>
+  <td data-label="Models"><code>@cf/zai-org/glm-4.7-flash</code></td>
+  <td data-label="Free tier">per account<div class="notes">Workers AI: 10,000 neurons/day (a few hundred small calls); needs CLOUDFLARE_ACCOUNT_ID</div><div class="flags"><span class="tag note">limits: tracker</span></div></td>
+  <td data-label="Sign up"><a href="https://dash.cloudflare.com" rel="noopener">dash.cloudflare.com</a><div class="notes">checked 2026-12-28</div></td>
 </tr>
 <tr data-tier="3">
   <td data-label="Tier"><span class="tier t3">3</span></td>
@@ -196,13 +196,6 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
 </tr>
 <tr data-tier="4">
   <td data-label="Tier"><span class="tier t4">4</span></td>
-  <td data-label="Provider"><strong>opencode</strong><br><code>OPENCODE_API_KEY</code></td>
-  <td data-label="Models"><code>grok-code</code></td>
-  <td data-label="Free tier">—<div class="notes">free tier available (a handful of free models, no card)</div><div class="flags"><span class="tag note">limits: unverified</span></div></td>
-  <td data-label="Sign up"><a href="https://opencode.ai/zen" rel="noopener">opencode.ai</a><div class="notes">checked ?</div></td>
-</tr>
-<tr data-tier="4">
-  <td data-label="Tier"><span class="tier t4">4</span></td>
   <td data-label="Provider"><strong>ovh</strong><br><code>OVH_AI_ENDPOINTS_API_KEY</code></td>
   <td data-label="Models"><code>Meta-Llama-3_3-70B-Instruct</code></td>
   <td data-label="Free tier">12 RPM · per ip<div class="notes">EU-hosted open models; the API works without a key at a low rate (~12 RPM) but the cascade only uses providers it has a key for, so create a free account for a key. Model catalogue rotates</div><div class="flags"><span class="tag note">limits: tracker</span></div></td>
@@ -211,7 +204,7 @@ client.chat.completions.create(model="cascade", messages=[{"role": "user", "cont
 <tr data-tier="5">
   <td data-label="Tier"><span class="tier t5">5</span></td>
   <td data-label="Provider"><strong>deepseek</strong><br><code>DEEPSEEK_API_KEY</code></td>
-  <td data-label="Models"><code>deepseek-chat</code></td>
+  <td data-label="Models"><code>deepseek-flash</code></td>
   <td data-label="Free tier">—<div class="notes">PAID after a small signup credit: the cheapest sensible paid fallback</div><div class="flags"><span class="tag warn">trial</span><span class="tag note">limits: unverified</span></div></td>
   <td data-label="Sign up"><a href="https://platform.deepseek.com" rel="noopener">platform.deepseek.com</a><div class="notes">checked ?</div></td>
 </tr>
@@ -233,7 +226,7 @@ npx llm-free-cascade probe --watch 300   # live check of every key, every 5 minu
 npx llm-free-cascade serve           # OpenAI-compatible endpoint on 127.0.0.1:8787</code></pre>
 
 <footer>
-  MIT licensed. Rotating across providers and models you already have keys for is the intended use; many providers forbid opening several free accounts to get around a limit, so read their terms. Generated 2026-11-06.
+  MIT licensed. Rotating across providers and models you already have keys for is the intended use; many providers forbid opening several free accounts to get around a limit, so read their terms. Generated 2026-12-28.
 </footer>
 </div>
 <script>
