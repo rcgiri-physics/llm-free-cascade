@@ -9,7 +9,7 @@ rate-limited key rests for exactly as long as the provider says, and a limit
 that is per model falls to the next model on the same key before leaving the
 provider.
 
-Zero dependencies. Node 18+. One `generate()` call, 15 providers known out of the box.
+Zero dependencies. Node 18+. One `generate()` call, 14 providers known out of the box.
 
 ```js
 const { LLMCascade } = require('llm-free-cascade');
@@ -157,7 +157,7 @@ carrying `code`, a suggested `statusCode` and redacted `failures`.
 ## Providers
 
 Groq, Google Gemini, Mistral, NVIDIA NIM, Z.ai (Zhipu), OpenRouter, SiliconFlow,
-ModelScope, Cloudflare Workers AI, Cohere, Pollinations, OpenCode Zen, OVHcloud,
+ModelScope, Cloudflare Workers AI, Cohere, Pollinations, OVHcloud,
 plus DeepSeek and Anthropic as paid fallbacks. The full table with limits, caveats and signup
 links is on the [project page](https://rcgiri-physics.github.io/llm-free-cascade/)
 and in the [guide](docs/GUIDE.md#supported-providers).

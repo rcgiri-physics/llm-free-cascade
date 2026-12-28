@@ -1,7 +1,7 @@
 export type BuiltinProvider =
   | 'groq' | 'gemini' | 'mistral' | 'nvidia' | 'zhipu'
   | 'openrouter' | 'siliconflow' | 'modelscope' | 'cloudflare' | 'cohere'
-  | 'pollinations' | 'opencode' | 'ovh'
+  | 'pollinations' | 'ovh'
   | 'deepseek' | 'anthropic';
 
 /** A built-in provider, or the name of a `custom` provider you registered. */

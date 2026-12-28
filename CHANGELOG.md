@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.11.2
+
+### Removed
+- **OpenCode Zen**: its free chat models now only work from the OpenCode client,
+  and the default model (`grok-code`) is gone. `OPENCODE_API_KEY` is now ignored.
+
+### Changed
+- Replaced default models that were retired or no longer listed:
+  - NVIDIA: `nvidia/nemotron-3.5-lightning-30b-a3b`
+  - Cloudflare: `@cf/zai-org/glm-4.7-flash`
+  - DeepSeek (paid): `deepseek-flash`
+
+  The new models can think before answering, and thinking counts towards
+  `maxTokens`, so a very low limit can now give an empty response.
+- Groq's listed free limits are now 10 requests/min and 100 requests/day per
+  model, down from 30 and 1,000.
+- `npm run check:providers` checks NVIDIA without a key.
+
 ## 0.11.1
 
 ### Fixed

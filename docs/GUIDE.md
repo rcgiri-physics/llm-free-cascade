@@ -105,13 +105,13 @@ Free-tier model line-ups change without notice. Override per provider:
 ```js
 const cascade = new LLMCascade({
   keys: { ... },
-  models: { groq: 'llama-3.3-70b-versatile' }, // a string pins exactly this model
+  models: { groq: 'openai/gpt-oss-20b' }, // a string pins exactly this model
 });
 ```
 
 Most free tiers count limits **per model**, so one account has several
 buckets. Groq, for instance, gives each of `gpt-oss-120b`, `gpt-oss-20b` and
-`qwen3.8-27b` its own 1,000 requests/day. By default each provider tries its
+`qwen3.8-27b` its own 100 requests/day. By default each provider tries its
 `defaultModel` and then its `fallbackModels` from
 [`providers.json`](../src/providers.json); a 429 on one falls to the next on the
 same key before the cascade leaves the provider. Pass an array to choose the
@@ -366,7 +366,7 @@ A fast provider can be given a shorter leash than a slow one with
 const cascade = new LLMCascade({ keys: { ... }, providerTimeoutMs: { groq: 10_000, mistral: 10_000 } });
 ```
 
-Per-attempt timeouts still let a bad day add up (15 providers × 30s). To
+Per-attempt timeouts still let a bad day add up (14 providers × 30s). To
 bound the *whole* call, set `deadlineMs`. Each attempt gets the smaller of
 `timeoutMs` and whatever's left, and once the budget is spent the cascade
 throws a `DEADLINE_EXCEEDED` error (status 504) instead of trying the rest:
@@ -710,7 +710,7 @@ The default order is the file's order, sorted by **tier** (1 = fast and roomy,
 
 | Tier | Provider | Env var | Free tier (see `providers.json` for sources) |
 |---|---|---|---|
-| 1 | Groq | `GROQ_API_KEY` | console.groq.com. Per model: 30 RPM, 1K req/day, 200K tokens/day, per organization |
+| 1 | Groq | `GROQ_API_KEY` | console.groq.com. Per model: 10 RPM, 100 req/day, 200K tokens/day, per organization |
 | 1 | Google Gemini | `GEMINI_API_KEY` | aistudio.google.com. Per project and per model, daily reset at midnight Pacific; free prompts may train Google's models |
 | 2 | Mistral | `MISTRAL_API_KEY` | console.mistral.ai. ~1 req/s, big monthly pool; phone + data-training opt-in |
 | 2 | NVIDIA NIM | `NVIDIA_API_KEY` | build.nvidia.com. ~40 RPM, prototyping only |
@@ -718,16 +718,15 @@ The default order is the file's order, sorted by **tier** (1 = fast and roomy,
 | 3 | OpenRouter | `OPENROUTER_API_KEY` | openrouter.ai. `:free` models: 20 RPM, **50 req/day** (1,000 after a $10 top-up), enforced globally: extra accounts don't help |
 | 3 | SiliconFlow | `SILICONFLOW_API_KEY` | siliconflow.com. A few small models free; China-hosted |
 | 3 | ModelScope | `MODELSCOPE_API_KEY` | modelscope.cn. ~2,000 req/day; China-hosted, may need a phone |
-| 3 | Cloudflare Workers AI | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com. 10K neurons/day, small context |
+| 3 | Cloudflare Workers AI | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com. 10K neurons/day |
 | 3 | Cohere | `COHERE_API_KEY` | dashboard.cohere.com/api-keys. **Non-commercial only** |
 | 4 | Pollinations | `POLLINATIONS_API_KEY` | auth.pollinations.ai. Anonymous at 1 req/15s, but the cascade only includes a provider it has a key for |
-| 4 | OpenCode Zen | `OPENCODE_API_KEY` | opencode.ai/zen |
 | 4 | OVHcloud AI Endpoints | `OVH_AI_ENDPOINTS_API_KEY` | endpoints.ai.cloud.ovh.net. EU-hosted, ~12 RPM |
 | 5 | DeepSeek (paid) | `DEEPSEEK_API_KEY` | platform.deepseek.com. Cheapest sensible paid fallback |
 | 5 | Anthropic (paid) | `ANTHROPIC_API_KEY` | console.anthropic.com |
 
 Free tiers, model names, and pricing change over time — this table (and
-`providers.json`) reflect the state on 2026-10-07 (each entry's `verifiedAt`),
+`providers.json`) reflect the state on the date in each entry's `verifiedAt`,
 not a live feed. Several providers cut or ended their free tiers in 2026
 (Cerebras, SambaNova, GitHub Models, Chutes). Where `limitsSource` is
 `tracker` or `unverified`, the numbers came from a third-party list, not the
