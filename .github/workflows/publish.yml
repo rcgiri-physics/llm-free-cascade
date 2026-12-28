@@ -1,14 +1,17 @@
 name: Publish
 
 # Pushing a tag like v0.11.0 tests the package and publishes it to npm with
-# provenance. Needs an NPM_TOKEN repository secret.
+# provenance. It signs in through npm trusted publishing (OIDC), so there is no
+# npm token. The package's trusted publisher on npmjs.com must name this
+# repository and this file (publish.yml) and allow `npm publish`; if either is
+# renamed, update it there too or publishing fails with a 404.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: read
-  id-token: write # npm provenance
+  id-token: write # npm trusted publishing and provenance
 
 jobs:
   publish:
@@ -19,8 +22,7 @@ jobs:
         with:
           node-version: 24.x
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false # never restore a cache into a job that can publish
       - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm test
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
